@@ -1,0 +1,148 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{array}
+\graphicspath{{../outputs/figures/}}
+\newcommand{\figw}{\columnwidth}
+
+\begin{document}
+
+\title{Efficient Hallucination Detection in Retrieval-Augmented Generation: Lexical vs.\ Compact NLI Evidence Verification}
+
+\author{\IEEEauthorblockN{Vasantha Eswar}
+\IEEEauthorblockA{\textit{DATASCI 507: Data Science Analytics using Python}\\
+University of Michigan, Ann Arbor, MI, USA}}
+
+\maketitle
+
+\begin{abstract}
+Retrieval-augmented generation (RAG) systems still produce answers that their own evidence does not support. Checking every answer with a second large model is expensive, so this project asks whether cheap detectors can serve as a first-pass screen. On 594 held-out RAGTruth question-answering and summarization responses (100 evidence documents never seen in training, 22.9\% hallucinated), a logistic regression on lexical coverage and TF-IDF features reaches an AUPRC of 0.499 (95\% source-grouped bootstrap CI 0.39--0.61) in 11\,ms per response on CPU. A frozen DeBERTa-v3-small natural language inference (NLI) verifier is worse at response level (AUPRC 0.32--0.38 across evidence settings) and 70--390$\times$ slower. Showing it more evidence helps only slightly ($+0.049$ AUPRC from $k{=}3$ to all chunks), and concatenating chunks into one premise hurts. The NLI verifier does catch more contradictions (44.7\% vs.\ 31.6\% at a matched 30\% review budget). To learn \emph{why} the verifier raises false alarms, we checked whether a supporting passage existed outside the chunks it was shown. Retrieval misses explain only 8\% of false positives at $k{=}1$ and almost none at $k\ge3$. Most come from the verifier failing on evidence it did see: 50--59\% are misread claims and 24--29\% are boilerplate sentences that make no claim.
+\end{abstract}
+
+\begin{IEEEkeywords}
+retrieval-augmented generation, hallucination detection, natural language inference, RAGTruth, efficiency
+\end{IEEEkeywords}
+
+\section{Introduction}
+RAG lets a language model consult retrieved documents before answering, which should tie its output to evidence~\cite{lewis2020rag}. In practice, generators still contradict their passages or add claims that the passages never make~\cite{niu2024ragtruth}. A common safeguard is a second large model acting as a judge, but that roughly doubles the inference cost of a step that is meant to be cheap. A practical alternative is a fast first-pass screen that clears most answers and sends only suspicious ones to an expensive check or a human.
+
+\textbf{Goal.} This project measures how well two inexpensive families of detectors find evidence-grounding failures in RAG answers, and at what CPU cost. The first is transparent lexical baselines. The second is a compact (0.14B-parameter) pretrained NLI cross-encoder. We also vary $k$, the number of evidence chunks the verifier sees per answer sentence. The proposal-stage feedback asked a follow-up question, and we answer it: when the verifier flags an answer, \emph{was the supporting passage among the chunks it saw?} The answer separates errors caused by the retrieval step from errors made by the verifier itself.
+
+\textbf{Contributions.} (i)~A leakage-safe, source-grouped comparison of seven detectors on RAGTruth, reporting AUPRC with bootstrap CIs, recall at a matched review budget, and measured latency. (ii)~An evidence-access diagnosis that sorts every flagged answer into retrieval miss, split evidence, non-claim, or misread, using exhaustive sentence$\times$chunk NLI scores. (iii)~A negative result: in this setting a compact NLI verifier does not beat lexical features as a screen. Its main failure is reading, not retrieval.
+
+\section{Related Work}
+\textbf{Benchmarks.} RAGTruth~\cite{niu2024ragtruth} contains about 18k responses from six generators (GPT-3.5/4, Llama-2 7B/13B/70B, Mistral-7B) on QA, summarization and data-to-text tasks. Humans annotated hallucinated spans as \emph{evident/subtle conflict} or \emph{evident/subtle baseless information}. We use the processed release~\cite{ragtruthprocessed}.
+
+\textbf{NLI-based consistency checking.} SummaC~\cite{laban2022summac} showed that applying NLI at sentence granularity, then aggregating, fixes the mismatch between short NLI training premises and long documents. AlignScore~\cite{zha2023alignscore} trains a unified alignment function over many tasks and chunks long contexts in a similar way. Our verifier follows the SummaC recipe with an off-the-shelf DeBERTa-v3~\cite{he2023debertav3} cross-encoder trained on SNLI/MultiNLI~\cite{williams2018mnli,nlidebertacard}.
+
+\textbf{Hallucination detectors for RAG.} LettuceDetect~\cite{kovacs2025lettucedetect} fine-tunes a long-context encoder for token-level detection on RAGTruth. SelfCheckGPT~\cite{manakul2023selfcheckgpt} needs no evidence and instead samples the generator several times, which costs extra calls to the generator. Reproducing these larger systems is out of scope. We ask how far frozen, CPU-friendly components go and \emph{where} they fail.
+
+\section{Method}
+\subsection{Problem formulation}
+The input is a query $q$, the retrieved evidence $E$ and a generated answer $a$. The output is a risk score $r(a)\in[0,1]$ and a binary flag. The label is $y=1$ if annotators marked any hallucinated span in $a$. The task measures \emph{grounding}, not truth: a correct claim that is absent from $E$ counts as unsupported.
+
+\subsection{Data, quality checks and splits}
+We keep QA and summarization, whose evidence is plain text (data-to-text is left for future work). Quality checks found no missing fields or empty outputs. All 14,289 span offsets reproduce their annotated text. We removed 68 duplicate (evidence, output) pairs, 26 truncated responses and 144 incorrect refusals. RAGTruth has no explicit source field, so we hash the evidence text. Each document carries six responses, one per generator, and they always stay in the same split. The published train and test splits share no documents. From the training split we draw 50 validation documents (289 responses, 32.5\% positive). From the test split we draw 100 test documents (594 responses, 22.9\% positive), balanced across the two tasks. The remaining 1,581 training documents (9,321 responses) train the lexical models. The class imbalance matters: a detector that never flags would score 77.1\% accuracy on our test set with zero recall, so we report AUPRC, recall and F1 instead of accuracy.
+
+\subsection{Detectors}
+Answers are split into sentences, with list markers attached to their items. Evidence is split into chunks of up to three sentences or 90 words that never cross a passage boundary (5.8 chunks per QA document, 11.7 per summary).
+
+\textbf{Lexical (TF-IDF + LR).} For each answer sentence we compute content-word coverage against $E\cup q$ and the maximum TF-IDF cosine similarity to any chunk. A logistic regression combines the minimum and mean of each, the share of low-coverage sentences, numeric-token coverage, and answer length. The largest weights are on mean TF-IDF support ($-0.40$), minimum coverage ($-0.38$) and log length ($+0.47$). \textbf{Controls:} a length-only regression, and an always-negative rule.
+
+\textbf{NLI verifier.} The model \texttt{cross-encoder/}\allowbreak\texttt{nli-deberta-v3-small}~\cite{nlidebertacard} is used frozen. For answer sentence $s$ and chunk $c$ it gives $P_{\text{ent}}(c\Rightarrow s)$. TF-IDF chooses the top-$k$ chunks per sentence, with $k\in\{1,3,5,\text{all}\}$. Support is $\sigma_k(s)=\max_{c\in\text{top-}k(s)}P_{\text{ent}}$, and risk is $1-\min_s\sigma_k(s)$, set by the weakest sentence. Because every top-$k$ set is a subset of all chunks, we score all 57,108 sentence$\times$chunk pairs once (none needed truncation) and derive each $k$ from that matrix. The \textbf{concat} variant instead joins the top-3 chunks into a single premise of at most 512 tokens. The \textbf{Lexical+NLI} extension adds the NLI scores (all chunks and concat) to the lexical features. Because NLI scores exist only for validation and test, it is fit on validation with source-grouped 5-fold cross-validation.
+
+\subsection{Evaluation}
+Every threshold is chosen to maximize F1 on validation and is then applied unchanged to test. We report AUROC and AUPRC with 95\% CIs from 1,000 bootstrap resamples of test \emph{documents}, along with paired bootstrap differences. Validation thresholds give each detector a different flag rate, so we also compare recall when every detector flags the same 30\% of test responses, about the lexical detector's own flag rate. Latency is the median wall-clock time per response, from raw text to score, measured one response at a time on 60 test responses (CPU, 14 threads, PyTorch~2.2, no GPU).
+
+\subsection{Evidence-access diagnosis}
+For each test answer flagged by a top-$k$ detector we take the sentence $s^*$ that set its risk score and assign it to the first category that applies:
+\begin{enumerate}
+\item \emph{Annotated span}: $s^*$ overlaps a human-marked hallucination, so the flag is correct and correctly localized.
+\item \emph{Retrieval miss}: a chunk the TF-IDF search did not pass to the verifier entails $s^*$ ($P_{\text{ent}}\ge0.5$). The evidence existed but the search missed it.
+\item \emph{Split evidence}: no single chunk reaches 0.5, but the concatenated top-3 chunks do.
+\item \emph{Non-claim}: no support, and $s^*$ is boilerplate that makes no claim, matched by a fixed phrase list (e.g., ``Based on the passages,'' ``Let me know if\dots'').
+\item \emph{Misread}: annotators judged $s^*$ supported, yet the verifier finds no support in any chunk, alone or combined.
+\end{enumerate}
+Human span annotations are used only for labels and for this diagnosis, never as detector inputs.
+
+\section{Results}
+\subsection{Detection quality versus cost}
+Table~\ref{tab:main} and Fig.~\ref{fig:tradeoff} summarize the held-out results. The lexical detector is the best single screen. Its AUPRC (0.499) is clearly above both the length-only control ($+0.110$, CI $[0.027, 0.184]$) and prevalence, so its signal is not just answer length. Every NLI variant does worse at response level. Using all chunks is the strongest variant and still trails lexical by $-0.115$ AUPRC (CI $[-0.195,-0.027]$). Larger $k$ helps a little: going from $k{=}3$ to all chunks adds $+0.049$ AUPRC (CI $[0.000, 0.094]$), while $k{=}1$ versus all is within noise. Concatenating evidence lowers AUROC from 0.669 to 0.623, which suggests a small model trained on short NLI premises handles long premises poorly.
+
+\begin{table}[t]
+\caption{Held-out test results (594 responses, 100 documents). Thresholds chosen on validation. $R_{30}$ = recall when every detector flags its top 30\%.}
+\label{tab:main}
+\centering
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrcccc@{}}
+\toprule
+Detector & ms & pairs & AUROC & AUPRC [95\% CI] & F1 & $R_{30}$\\
+\midrule
+Always negative & -- & -- & .500 & .229 & .000 & --\\
+Length only & 11 & 0 & .645 & .384 [.29,.50] & .378 & .493\\
+Lexical (TF-IDF+LR) & 11 & 0 & .744 & \textbf{.499} [.39,.61] & .489 & .559\\
+NLI $k{=}1$ & 742 & 6.3 & .678 & .357 [.29,.44] & .433 & .485\\
+NLI $k{=}3$ & 1878 & 18.9 & .669 & .329 [.27,.42] & .441 & .463\\
+NLI $k{=}5$ & 3044 & 30.6 & .690 & .350 [.28,.44] & .460 & .485\\
+NLI all chunks & 4139 & 59.0 & .705 & .377 [.31,.47] & .463 & .493\\
+NLI concat top-3 & 1466 & 6.3 & .623 & .319 [.26,.41] & .410 & .404\\
+Lexical+NLI (LR) & 5615 & 65.3 & \textbf{.746} & \textbf{.499} [.39,.60] & \textbf{.493} & \textbf{.588}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\figw]{fig_tradeoff.png}
+\caption{Detection quality against CPU latency (log scale). Left: AUPRC with source-grouped 95\% CIs. Right: share of hallucinated responses caught when each detector flags its riskiest 30\% of answers. The blue line connects NLI $k=1,3,5,$ all.}
+\label{fig:tradeoff}
+\end{figure}
+
+Cost scales with the number of NLI pairs. The lexical detector runs in 11\,ms per response. The verifier needs 0.7\,s at $k{=}1$ and 4.1\,s with all chunks, 70--390$\times$ slower. Combining lexical and NLI features gives the best F1 (0.493) and $R_{30}$ (0.588) but the same AUPRC as lexical alone, at about 530$\times$ the cost. Thresholds chosen on validation also behave poorly for NLI. Almost every answer has some sentence with near-zero entailment, so the F1-optimal cut-off sits at a risk of about 0.999 and NLI flags 52--69\% of test answers (lexical: 31\%). Recall at that cut-off looks high (0.76--0.85) only because so many answers are flagged. At an equal 30\% budget, NLI catches fewer hallucinated answers than lexical does (Fig.~\ref{fig:tradeoff}, right).
+
+\textbf{Where NLI helps.} At the 30\% budget, the all-chunk verifier catches 44.7\% of responses that contain a \emph{conflict} span ($n{=}38$), against 31.6\% for lexical. Lexical catches more \emph{baseless-information} responses (64.2\% vs.\ 51.9\%, $n{=}106$). This fits the original hypothesis that entailment models detect contradictions that word overlap misses, while unsupported additions often show up as new vocabulary. By task, NLI is competitive on summaries (AUPRC 0.346 vs.\ 0.301) but well behind on QA (0.426 vs.\ 0.614), where answers draw on several noisy web passages. At sentence level, the two families rank annotated sentences about equally well (AUROC 0.735 for NLI with all chunks, 0.734 for maximum TF-IDF similarity).
+
+\subsection{Why does the verifier flag an answer?}
+Fig.~\ref{fig:diag} applies the diagnosis of Section~III-E. At $k{=}1$ the verifier flags 400 test answers, 284 of them false positives. Only 24 of those false positives (8\%) are retrieval misses. When one is, the passage that would have supported the sentence is usually the second-ranked TF-IDF chunk, so with $k{\ge}3$ retrieval misses essentially disappear (1 and 0). Another 15--16\% are split evidence, where each part of a compound sentence is supported by a different chunk. The largest group, 50--59\% of false positives at every $k$, is misreads: annotators judged the sentence supported, but the verifier finds no entailment in any chunk, separately or concatenated. Typical cases are abstractive summary sentences, paraphrases and step-by-step instructions (``Cover the potatoes with a layer of compost\dots''). A further 24--29\% are non-claims such as ``The provided passages do not mention\dots'' or ``Let me know if you have any further questions.'' Nothing can entail these, but they do not make a hallucinated claim. Dropping non-claim sentences before aggregation did not improve validation AUPRC ($0.481\rightarrow0.459$ with all chunks), so we did not adopt it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\figw]{fig_diagnosis.png}
+\caption{Cause of each flag, judged at the sentence that drove it, for test answers flagged by NLI with $k=1,3,5$ evidence chunks per sentence. Retrieval misses vanish once $k\ge3$; most false positives remain misreads or non-claims.}
+\label{fig:diag}
+\end{figure}
+
+Even correct flags are often mislocalized. Among true positives at $k{=}1$, the flagged sentence overlaps the annotated span in only 60 of 116 cases (52\%). Table~\ref{tab:ex} gives one worked example of each failure type. In the retrieval miss, the passage stating ``no one has been injured'' and ``no armaments'' was ranked third, so with $k{=}1$ the verifier compared the sentence against a chunk about how the fire started. In the split-evidence case, ``is being treated at Aga Khan Hospital'' and ``expected to survive'' come from different chunks: each chunk alone gives $P_{\text{ent}}\approx0$, and the two together give 0.98. In the misread, every needed fact is in the top-3 chunks, but the compound sentence still receives only 0.12.
+
+\begin{table}[t]
+\caption{Worked examples from the test set (abridged).}
+\label{tab:ex}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{0.97\columnwidth}@{}}
+\toprule
+\textbf{Retrieval miss} ($k{=}1$, GPT-4 summary, $y{=}0$). \emph{``No injuries have been reported and the vessel was not armed.''} Seen chunk (TF-IDF rank 1, $P_{\text{ent}}{=}0.00$): ``\dots insulation caught on fire as welding work was being done on the submarine\dots'' Unseen chunk (rank 3, $P_{\text{ent}}{=}0.995$): ``\dots There are no armaments\dots no one has been injured.''\\
+\midrule
+\textbf{Split evidence} ($k{=}3$, Llama-2-13B summary, $y{=}0$). \emph{``She is being treated at Aga Khan Hospital and is expected to survive.''} Best single chunk $P_{\text{ent}}{=}0.00$ (``Lobo is being treated at the Karachi's Aga Khan Hospital''); top-3 concatenated $P_{\text{ent}}{=}0.98$.\\
+\midrule
+\textbf{Misread} ($k{=}3$, Llama-2-70B summary, $y{=}0$). \emph{``Husbands claimed she was coerced into committing the crimes while homeless and struggling with drug addiction, but still faces pending cases in other states.''} All facts appear in the top-3 chunks; best single $P_{\text{ent}}{=}0.00$, concatenated $0.12$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+On 594 held-out RAGTruth answers, a lexical logistic regression (AUPRC 0.499, 11\,ms) is a better first-pass screen than a frozen DeBERTa-v3-small NLI verifier (AUPRC 0.329--0.377, 0.7--4.1\,s). Giving the verifier more evidence buys at most $+0.05$ AUPRC at about 2.2$\times$ the latency of $k{=}3$. The verifier's value is specific: it catches more contradictions, and adding its scores to the lexical model raises recall at a fixed budget from 0.559 to 0.588. Answering the proposal feedback: retrieval is rarely the problem. Misses explain 8\% of false alarms at $k{=}1$ and almost none at $k\ge3$. Most false alarms arise because a sentence-level NLI model cannot verify abstractive, compound or non-claim sentences against evidence it was given. The most promising next steps are therefore a better verifier (a larger or RAG-tuned model~\cite{zha2023alignscore,kovacs2025lettucedetect}), decomposing sentences into atomic claims, and filtering non-claims, rather than better retrieval.
+
+\textbf{Limitations.} CPU cost limited the NLI evaluation to 150 documents, so CIs are wide and generator-level breakdowns are thin (GPT-3.5/4 have only 2--4\% positives in our test set). The non-claim category uses a phrase list, and the 0.5 entailment cut-off used in the diagnosis is a convention. Latency was measured on a shared consumer CPU and should be read as relative. Data-to-text responses were not studied.
+
+\section*{Code and Reproducibility}
+All code, cached outputs and figures are in the GitHub repository https://github.com/bananajoemama/DATASCI507. \texttt{run\_all.sh} reproduces every number in about 1.5\,h on a 20-thread CPU (seed 507). Tools: pandas, NumPy, scikit-learn~\cite{pedregosa2011sklearn}, matplotlib, Hugging Face Transformers/Datasets~\cite{wolf2020transformers} and PyTorch.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

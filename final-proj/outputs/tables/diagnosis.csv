@@ -1,0 +1,7 @@
+k,outcome,Annotated span,Retrieval miss,Split evidence,Non-claim,Misread
+1,FP,0,24,45,72,143
+1,TP,60,2,2,24,28
+3,FP,0,1,37,71,140
+3,TP,57,0,3,19,30
+5,FP,0,0,39,58,142
+5,TP,54,0,3,22,33

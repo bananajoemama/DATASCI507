@@ -1,0 +1,7 @@
+data/responses.pkl
+__pycache__/
+*.aux
+*.log
+*.blg
+*.out
+.venv/

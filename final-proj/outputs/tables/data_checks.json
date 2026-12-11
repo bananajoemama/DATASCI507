@@ -1,0 +1,119 @@
+{
+  "test": {
+    "responses": 2700,
+    "hallucinated": 943,
+    "rate": 0.3493,
+    "sources": 450,
+    "quality": {
+      "good": 2675,
+      "incorrect_refusal": 24,
+      "truncated": 1
+    },
+    "task": {
+      "Summary": 900,
+      "Data2txt": 900,
+      "QA": 900
+    }
+  },
+  "train": {
+    "responses": 15090,
+    "hallucinated": 6721,
+    "rate": 0.4454,
+    "sources": 2514,
+    "quality": {
+      "good": 14942,
+      "incorrect_refusal": 120,
+      "truncated": 28
+    },
+    "task": {
+      "Data2txt": 5298,
+      "QA": 5034,
+      "Summary": 4758
+    }
+  },
+  "missing_fields": {
+    "context": 0,
+    "output": 0,
+    "hallucination_labels": 0
+  },
+  "empty_outputs": 0,
+  "duplicate_ids_within_split": 0,
+  "duplicate_source_output_pairs": 68,
+  "source_overlap_train_test": 0,
+  "span_offset_mismatch": {
+    "bad": 0,
+    "total": 14289
+  },
+  "span_label_types": {
+    "Evident Baseless Info": 6237,
+    "Evident Conflict": 5324,
+    "Subtle Baseless Info": 2527,
+    "Subtle Conflict": 201
+  },
+  "implicit_true_spans": 1928,
+  "filtered": {
+    "not_in_tasks": 6198,
+    "truncated_in_tasks": 26,
+    "incorrect_refusal_in_tasks": 144
+  },
+  "splits": {
+    "test|QA": {
+      "responses": 294,
+      "sources": 50,
+      "pos_rate": 0.259,
+      "sents": 7.044,
+      "chunks": 5.871
+    },
+    "test|Summary": {
+      "responses": 300,
+      "sources": 50,
+      "pos_rate": 0.2,
+      "sents": 5.587,
+      "chunks": 11.98
+    },
+    "test_rest|QA": {
+      "responses": 578,
+      "sources": 100,
+      "pos_rate": 0.145,
+      "sents": 5.894,
+      "chunks": 5.839
+    },
+    "test_rest|Summary": {
+      "responses": 600,
+      "sources": 100,
+      "pos_rate": 0.24,
+      "sents": 5.475,
+      "chunks": 11.5
+    },
+    "train|QA": {
+      "responses": 4717,
+      "sources": 814,
+      "pos_rate": 0.319,
+      "sents": 7.037,
+      "chunks": 5.84
+    },
+    "train|Summary": {
+      "responses": 4604,
+      "sources": 767,
+      "pos_rate": 0.31,
+      "sents": 5.619,
+      "chunks": 11.686
+    },
+    "val|QA": {
+      "responses": 139,
+      "sources": 25,
+      "pos_rate": 0.295,
+      "sents": 7.295,
+      "chunks": 6.504
+    },
+    "val|Summary": {
+      "responses": 150,
+      "sources": 25,
+      "pos_rate": 0.353,
+      "sents": 6.307,
+      "chunks": 13.92
+    }
+  },
+  "exhaustive_pairs_val_test": 57108,
+  "sentence_positive_rate": 0.0829
+}

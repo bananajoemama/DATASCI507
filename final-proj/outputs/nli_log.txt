@@ -1,0 +1,26 @@
+0 responses cached; 57108 pairs to score
+truncation rate: 0.0
+40/883 responses, 5081/57108 pairs, 19.9 pairs/s, eta 44 min
+80/883 responses, 11203/57108 pairs, 16.1 pairs/s, eta 47 min
+120/883 responses, 13680/57108 pairs, 14.3 pairs/s, eta 51 min
+160/883 responses, 15270/57108 pairs, 13.6 pairs/s, eta 51 min
+200/883 responses, 16987/57108 pairs, 13.1 pairs/s, eta 51 min
+240/883 responses, 19307/57108 pairs, 12.7 pairs/s, eta 50 min
+280/883 responses, 21757/57108 pairs, 12.2 pairs/s, eta 48 min
+320/883 responses, 24298/57108 pairs, 11.5 pairs/s, eta 47 min
+360/883 responses, 29369/57108 pairs, 11.5 pairs/s, eta 40 min
+400/883 responses, 32680/57108 pairs, 12.0 pairs/s, eta 34 min
+440/883 responses, 37185/57108 pairs, 12.4 pairs/s, eta 27 min
+480/883 responses, 39304/57108 pairs, 12.5 pairs/s, eta 24 min
+520/883 responses, 41754/57108 pairs, 12.8 pairs/s, eta 20 min
+560/883 responses, 43617/57108 pairs, 13.0 pairs/s, eta 17 min
+600/883 responses, 45051/57108 pairs, 13.2 pairs/s, eta 15 min
+640/883 responses, 46847/57108 pairs, 13.4 pairs/s, eta 13 min
+680/883 responses, 49573/57108 pairs, 13.7 pairs/s, eta 9 min
+720/883 responses, 51105/57108 pairs, 13.9 pairs/s, eta 7 min
+760/883 responses, 52695/57108 pairs, 14.0 pairs/s, eta 5 min
+800/883 responses, 53869/57108 pairs, 14.1 pairs/s, eta 4 min
+840/883 responses, 55021/57108 pairs, 14.1 pairs/s, eta 2 min
+880/883 responses, 56918/57108 pairs, 14.0 pairs/s, eta 0 min
+883/883 responses, 57108/57108 pairs, 14.0 pairs/s, eta 0 min
+done 883

@@ -1,0 +1,17 @@
+type,n,detector,recall
+Evident Baseless Info,91,Lexical (TF-IDF + LR),0.6373626373626373
+Evident Baseless Info,91,NLI k=3,0.8241758241758241
+Evident Baseless Info,91,NLI k=all,0.8021978021978022
+Evident Baseless Info,91,NLI concat top-3,0.8461538461538461
+Evident Conflict,36,Lexical (TF-IDF + LR),0.3055555555555556
+Evident Conflict,36,NLI k=3,0.7777777777777778
+Evident Conflict,36,NLI k=all,0.6666666666666666
+Evident Conflict,36,NLI concat top-3,0.75
+Subtle Baseless Info,22,Lexical (TF-IDF + LR),0.8181818181818182
+Subtle Baseless Info,22,NLI k=3,0.8181818181818182
+Subtle Baseless Info,22,NLI k=all,0.7727272727272727
+Subtle Baseless Info,22,NLI concat top-3,0.9090909090909091
+Subtle Conflict,3,Lexical (TF-IDF + LR),0.3333333333333333
+Subtle Conflict,3,NLI k=3,1.0
+Subtle Conflict,3,NLI k=all,1.0
+Subtle Conflict,3,NLI concat top-3,1.0

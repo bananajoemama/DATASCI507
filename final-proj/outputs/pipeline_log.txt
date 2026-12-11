@@ -1,0 +1,48 @@
+val 289 (0.325 pos), test 594 (0.229 pos)
+             detector  threshold  precision  recall    f1  accuracy  balanced_acc  flag_rate  auroc  auprc  pairs_per_resp
+      Always negative      1.000      0.000   0.000 0.000     0.771         0.500      0.000  0.500  0.229           0.000
+          Length only      0.204      0.235   0.963 0.378     0.273         0.515      0.939  0.645  0.384           0.000
+Lexical (TF-IDF + LR)      0.370      0.426   0.574 0.489     0.726         0.672      0.308  0.744  0.499           0.000
+              NLI k=1      1.000      0.290   0.853 0.433     0.488         0.616      0.673  0.678  0.357           6.308
+              NLI k=3      0.999      0.304   0.801 0.441     0.535         0.629      0.603  0.669  0.329          18.924
+              NLI k=5      0.999      0.319   0.824 0.460     0.557         0.651      0.591  0.690  0.350          30.613
+            NLI k=all      0.999      0.333   0.757 0.463     0.598         0.654      0.520  0.705  0.377          58.980
+     NLI concat top-3      0.999      0.273   0.824 0.410     0.458         0.586      0.690  0.623  0.319           6.308
+   Lexical + NLI (LR)      0.272      0.369   0.743 0.493     0.650         0.682      0.461  0.746  0.499          58.980
+detector               Lexical (TF-IDF + LR)  ...  NLI k=all
+type                                          ...           
+Evident Baseless Info                  0.637  ...      0.802
+Evident Conflict                       0.306  ...      0.667
+Subtle Baseless Info                   0.818  ...      0.773
+Subtle Conflict                        0.333  ...      1.000
+
+[4 rows x 4 columns]
+          scorer  n_sents  pos_rate  auroc  auprc
+  TF-IDF max sim     3747     0.079  0.734  0.155
+         NLI k=1     3747     0.079  0.716  0.155
+         NLI k=3     3747     0.079  0.726  0.165
+         NLI k=5     3747     0.079  0.732  0.176
+       NLI k=all     3747     0.079  0.735  0.181
+NLI concat top-3     3747     0.079  0.658  0.134
+category   Annotated span  Retrieval miss  Split evidence  Misread
+k outcome                                                         
+1 FP                    0              24              45      215
+  TP                   60               2               2       52
+3 FP                    0               1              37      211
+  TP                   57               0               3       49
+5 FP                    0               0              39      200
+  TP                   54               0               3       55
+   flagged   fp  miss_rank_median  fp_cleared_by_all
+k                                                   
+1      400  284               2.0           0.376761
+3      358  249               1.0           0.224900
+5      351  239               NaN           0.154812
+                       median_ms     q25     q75  mean_pairs  threads
+detector                                                             
+Length only                  3.8     3.2     4.3         0.0       14
+Lexical (TF-IDF + LR)       10.6     9.6    12.1         0.0       14
+NLI concat top-3          1465.8   843.0  2028.5         6.1       14
+NLI k=1                    742.1   516.8   988.4         6.1       14
+NLI k=3                   1877.6  1217.7  2721.9        18.4       14
+NLI k=5                   3043.8  1779.1  4212.6        29.7       14
+NLI k=all                 4138.5  2332.5  6896.1        56.6       14

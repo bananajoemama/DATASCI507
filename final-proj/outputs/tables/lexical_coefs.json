@@ -1,0 +1,17 @@
+{
+ "lexical": {
+  "cov_min": -0.382,
+  "cov_mean": -0.247,
+  "frac_low_cov": 0.014,
+  "tfidf_min": 0.249,
+  "tfidf_mean": -0.395,
+  "num_cov": -0.152,
+  "has_num": 0.1,
+  "log_tokens": 0.468,
+  "n_sents": -0.04
+ },
+ "length": {
+  "log_tokens": 0.312,
+  "n_sents": 0.13
+ }
+}

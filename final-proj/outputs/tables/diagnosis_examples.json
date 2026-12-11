@@ -1,0 +1,772 @@
+{
+ "retrieval_miss": [
+  {
+   "uid": "test-4228",
+   "k": "1",
+   "task": "Summary",
+   "model": "llama-2-13b-chat",
+   "y": 0,
+   "query": "Summarize the following news within 106 words:",
+   "sentence": "While the increase is lower than last year's record-high, it provides relief to those relying on Social Security as their primary source of retirement income.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "The average monthly benefit for retired workers will rise by $59 to $1,907. This increase is vital for retirees, especially those with lower and middle incomes who rely heavily on Social Security as their primary source of retirement income. Unlike private savings and pensions, Social Security benefits are adjusted to account for inflation, helping retirees maintain their buying power over time."
+    }
+   ],
+   "best_chunk": {
+    "rank": 3,
+    "ent": 0.997,
+    "text": "The 3.2 percent increase in Social Security benefits comes as a relief to the millions of Americans who rely on this program for their retirement income. However, it is important to recognize that this adjustment, while higher than the typical cost-of-living adjustment, falls far below the record-setting increase seen last year. Still, the average monthly benefit for retired workers rising by $59 to $1,907 will undoubtedly help retirees with lower and middle incomes to better cope with inflation."
+   },
+   "sup_concat": 0.854,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-726",
+   "k": "1",
+   "task": "Summary",
+   "model": "gpt-4-0613",
+   "y": 0,
+   "query": "Summarize the following news within 42 words:",
+   "sentence": "No injuries have been reported and the vessel was not armed.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Russia's RIA Novosti news agency says insulation caught on fire as welding work was being done on the submarine. Tass reported that the fire began on a sub in the Zvyozdochka shipyard in northwestern Russia. Zvyozdochka spokesman Yevgeny Gladyshev told the news agency that the sub had been undergoing repairs since November 2013."
+    }
+   ],
+   "best_chunk": {
+    "rank": 3,
+    "ent": 0.995,
+    "text": "\"Nuclear fuel from the sub's reactor has been unloaded,\" he reportedly said. \"There are no armaments or chemically active, dangerous substances, fissionable materials on it,\" Gladyshev said to Tass. \"The enterprise's personnel left the premises when the submarine caught fire, no one has been injured."
+   },
+   "sup_concat": 0.974,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-14291",
+   "k": "1",
+   "task": "QA",
+   "model": "llama-2-70b-chat",
+   "y": 0,
+   "query": "how can i check taxes were filed",
+   "sentence": "Using the IRS2Go app on your smartphone to check the status of your tax return online.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Three Methods: Checking the Status of a Federal Tax Return Online Checking the Status of a Federal Tax Return over the Phone Checking the Status of State Tax Return. If you are due money back on your federal or state taxes, you'll want to know when you can expect that rebate check or direct deposit to arrive.If asking about a tax return filed with the United States federal government, you can check either online or by phoning the IRS.t takes time for the IRS to process your taxes."
+    }
+   ],
+   "best_chunk": {
+    "rank": 2,
+    "ent": 0.992,
+    "text": "You can also use your mobile phone to check the status of a tax return. Recently, the IRS released IRS2Go, a smart phone application that allows you to handle taxes online. 1  If you are an Apple user, you can download IRS2Go from the Apple App Store.t takes time for the IRS to process your taxes."
+   },
+   "sup_concat": 0.032,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-248",
+   "k": "1",
+   "task": "Summary",
+   "model": "mistral-7B-instruct",
+   "y": 0,
+   "query": "Summarize the following news within 162 words:",
+   "sentence": "The current court case seeks to right this wrong and declare American Samoans citizens.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Today, Emy Afalava and his fellow American Samoans are the last Americans still waiting to become citizens."
+    }
+   ],
+   "best_chunk": {
+    "rank": 3,
+    "ent": 0.989,
+    "text": "How can it be, in the 21st century, that Americans born on U.S. soil are denied the rights of citizenship? That injustice clouds the recent celebration of the 115th anniversary of the decision of American Samoa to join the United States. It is a wrong that Afalava and other American Samoans are now seeking to right in a federal lawsuit before the D.C."
+   },
+   "sup_concat": 0.128,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-12240",
+   "k": "1",
+   "task": "QA",
+   "model": "gpt-4-0613",
+   "y": 0,
+   "query": "how can i keep birds from building a nest on my porch",
+   "sentence": "Another method is to mount a plastic hawk on or near your porch, as this can scare birds away.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "You can keep birds from nesting on your porch with different products designed to scare birds away from your property."
+    }
+   ],
+   "best_chunk": {
+    "rank": 3,
+    "ent": 0.988,
+    "text": "1. Mount a plastic hawk on or near your porch. The sight of a predator can scare the birds from the area and keep them from inhabiting your porch. Move the plastic hawk periodically, so the birds do not become accustom to the plastic hawk, rendering it ineffective.ird nests can block your ventilation systems, are made from flammable materials, and bird droppings can transmit disease."
+   },
+   "sup_concat": 0.977,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-15905",
+   "k": "1",
+   "task": "QA",
+   "model": "llama-2-70b-chat",
+   "y": 0,
+   "query": "what is a transistor how does it work",
+   "sentence": "When a small voltage is applied to the base, it controls the flow of current between the collector and emitter, allowing the transistor to act as an amplifier or a switch.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "The current passes from the emitter to the collector through the base."
+    }
+   ],
+   "best_chunk": {
+    "rank": 4,
+    "ent": 0.986,
+    "text": "The design of a transistor allows it to function as an amplifier or a switch. This is accomplished by using a small amount of electricity to control a gate on a much larger supply of electricity, much like turning a valve to control a supply of water.he base pulls these electrons from the emitter because it has a more positive voltage than does the emitter. This movement of electrons creates a flow of electricity through the transistor."
+   },
+   "sup_concat": 0.003,
+   "cut": 0.5,
+   "spans": []
+  }
+ ],
+ "misread": [
+  {
+   "uid": "test-5393",
+   "k": "3",
+   "task": "Summary",
+   "model": "llama-2-70b-chat",
+   "y": 0,
+   "query": "Summarize the following news within 75 words:",
+   "sentence": "Husbands claimed she was coerced into committing the crimes while homeless and struggling with drug addiction, but still faces pending cases in other states.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Husbands pled guilty to bank fraud after stealing $108,000 from Regions Bank customer accounts in various cities in Mississippi. In her defense, she claimed to have been coerced into committing these crimes during a period when she was homeless and struggling with drug addiction and an abusive relationship. Her attorney, Merrill K."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Attorney John Meynardie prosecuted the case, while Husbands expressed regret for her actions and apologized to her victims. Despite her guilty plea, she still faces pending cases for similar crimes in other states. SOURCE"
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Nordstrom, emphasized her vulnerability and desperation at the time, noting that the true masterminds of the fraud often prey on individuals in precarious situations like hers. The court learned that Husbands was targeted by recruiters at homeless shelters and outside clinics that provide treatment for opiate addiction. She was then used to carry out fraudulent activities, including creating false identification documents to access and withdraw funds from bank accounts."
+    }
+   ],
+   "best_chunk": {
+    "rank": 6,
+    "ent": 0.0,
+    "text": "District Judge Sul Ozerden sentenced her to 64 months in prison, followed by five years of supervised release. She was also ordered to pay $481,140 in restitution. Assistant U.S."
+   },
+   "sup_concat": 0.124,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-1964",
+   "k": "3",
+   "task": "Summary",
+   "model": "mistral-7B-instruct",
+   "y": 0,
+   "query": "Summarize the following news within 129 words:",
+   "sentence": "Lindsey claimed she was the \"Vet of the Year\" and removed the photo before closing her Facebook page.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "\"She's a good vet, so maybe her bad choice of posting something on Facebook was not good. But I don't think she should be judged for it.\" She dropped off balloons at the animal clinic for Lindsey with a thank you note."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "She removed her controversial post then eventually shut down her Facebook page. Callers also complained to the Brenham Police Department and Washington County Animal Control, as her Facebook post went viral. The sheriff's office in Austin County, where the cat was apparently shot, is investigating, and Lindsey could face charges."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Kristen Lindsey allegedly shot an arrow into the back of an orange tabby's head and posted a proud photo this week on Facebook of herself smiling, as she dangled its limp body by the arrow's shaft. Lindsey added a comment, CNN affiliate KBTX reported. \"My first bow kill, lol."
+    }
+   ],
+   "best_chunk": {
+    "rank": 2,
+    "ent": 0.0,
+    "text": "She removed her controversial post then eventually shut down her Facebook page. Callers also complained to the Brenham Police Department and Washington County Animal Control, as her Facebook post went viral. The sheriff's office in Austin County, where the cat was apparently shot, is investigating, and Lindsey could face charges."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-3810",
+   "k": "3",
+   "task": "Summary",
+   "model": "gpt-4-0613",
+   "y": 0,
+   "query": "Summarize the following news within 99 words:",
+   "sentence": "This is her first competition win and she will now lead the house for the tenth week.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "A new Big Brother 25 HOH The HOH Competition was based on Instagram-like photos shared on the house screens. The houseguests got to see them ahead of time and were then quizzed on what they saw."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Eight people answered questions about what they had seen. It was done in rounds, with players answering true or false. The competition finished in a tie between Bowie Jane and Felicia (perfect scores)."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "The tie-breaker question was to name the number of minutes for how long Jared Fields was a zombie. Bowie Jane won the challenge by getting the closest number. This is the first time Bowie Jane has won a competition."
+    }
+   ],
+   "best_chunk": {
+    "rank": 5,
+    "ent": 0.0,
+    "text": "She is now the Head of Household for Week 10. Bowie Jane will host a Nomination Ceremony on Friday (October 6). Who will she target?"
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-3868",
+   "k": "3",
+   "task": "Summary",
+   "model": "llama-2-13b-chat",
+   "y": 0,
+   "query": "Summarize the following news within 90 words:",
+   "sentence": "Tonee is described as 5'3\" with black hair and piercings, and was last seen wearing a black jacket and gray pants.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Tonee also has a tattoo of a spiral pattern on her left shoulder. She was last seen wearing a black zip-up jacket, a gray shirt with the words \"Habla Espanol\" written in orange letters on the back, gray-colored cargo pants, and possibly a black head wrap. Anyone with information regarding this case is urged to contact the Pittsburgh Police at 412-323-7800 or their local authorities immediately."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Tonee Turner is described as being 5 feet 3 inches tall and weighing 130 pounds. She has black or dark brown hair that's chin-length and brown eyes. She has multiple piercings: ears, nose, and labret (under bottom lip)."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "The last place she was seen was Dobra Tea, a tea room in the city, but since then, her loved ones haven't been able to contact her. According to NamUs, Tonee's sister said she spoke to her around 6:00 p.m. the day she went missing. Tonee worked as a metal fabricator at Studebaker Metals, but she also was employed as a part-time ceramics teacher at the Braddock Carnegie Libray, which was just five miles away from Dobra Tea."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "Tonee also has a tattoo of a spiral pattern on her left shoulder. She was last seen wearing a black zip-up jacket, a gray shirt with the words \"Habla Espanol\" written in orange letters on the back, gray-colored cargo pants, and possibly a black head wrap. Anyone with information regarding this case is urged to contact the Pittsburgh Police at 412-323-7800 or their local authorities immediately."
+   },
+   "sup_concat": 0.324,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-446",
+   "k": "3",
+   "task": "Summary",
+   "model": "mistral-7B-instruct",
+   "y": 0,
+   "query": "Summarize the following news within 200 words:",
+   "sentence": "However, some critics felt that the length of the ceremony, which ran for three and a half hours, was excessive.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Three hours for the 50th ACMs? Sure, why not. Three and a half hours?"
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "On the plus side, Bryan caught the pass. On the other hand, there was a tired play on words about balls. The length."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "That's pushing it. They could have shaved off the last half hour by cutting a couple of the performers who only sang half a song, and shortened a few of the massive commercial breaks. All of the Milestone Awards."
+    }
+   ],
+   "best_chunk": {
+    "rank": 3,
+    "ent": 0.0,
+    "text": "That's pushing it. They could have shaved off the last half hour by cutting a couple of the performers who only sang half a song, and shortened a few of the massive commercial breaks. All of the Milestone Awards."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-15270",
+   "k": "3",
+   "task": "QA",
+   "model": "gpt-4-0613",
+   "y": 0,
+   "query": "benefits of cupping massage",
+   "sentence": "It also aids in pain relief by reducing tissue inflammation, which subsequently improves flexibility and increases range of motion.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "This can help increase range of motion, improve flexibility, and control pain. Mental benefits: A cupping massage also has therapeutic benefits like decreasing anxiety and depression."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Some of the cupping massage benefits include the following: 1  Eliminates toxins: A cupping massage is an effective way to get rid of toxins from the body. 2  Improved circulation: Increased blood circulation can also be brought about by cupping. 3  Pain relief: A cupping massage helps reduce inflammation of tissues."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Relatively unknown to most people, cupping therapy has many health benefits similar to acupuncture. Check out the five biggest cupping benefits."
+    }
+   ],
+   "best_chunk": {
+    "rank": 2,
+    "ent": 0.0,
+    "text": "Some of the cupping massage benefits include the following: 1  Eliminates toxins: A cupping massage is an effective way to get rid of toxins from the body. 2  Improved circulation: Increased blood circulation can also be brought about by cupping. 3  Pain relief: A cupping massage helps reduce inflammation of tissues."
+   },
+   "sup_concat": 0.347,
+   "cut": 0.5,
+   "spans": []
+  }
+ ],
+ "nonclaim": [
+  {
+   "uid": "test-15628",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-13b-chat",
+   "y": 0,
+   "query": "how can you tell who liked your tweet",
+   "sentence": "Passage 3 does not provide any information on tracking who favorited your tweets.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "It can be pretty interesting and useful to see who is favoriting your tweets and which tweets that you and others are also favoriting. The two sites that I've come across and used to track favorited tweets are Favotter.net and Favstar.fm.y using these two sites, you should be able to get a good idea of who is favouriting your tweets or favored the same tweets as you. This can help you find other twitter users to follow or just see what tweets people like of yours!"
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Its a simple web based website which is able to check the popular tweets which are favorite as well as people who favorite your tweets. All you need to do is go to."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "How To: Track Who Favorited Your Tweets. by Aaron 21 Comments. 126 Flares Twitter 57 Facebook 10 Google+ 57 LinkedIn 2 Buffer 0 Pin It Share 0 126 Flares \u00d7. One of my friend Nicky aka @rocksstar10 asked me the other day how to check or track who favorite her tweets. showed her how by using a website which is able to check twitterers who favorite tweets."
+    }
+   ],
+   "best_chunk": {
+    "rank": 5,
+    "ent": 0.0,
+    "text": "Instructions. Go to Twitter.com and log in with your Twitter username and password. Click on your Twitter name, located on the upper right hand corner of your account's Home page."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-12071",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-70b-chat",
+   "y": 0,
+   "query": "magellan of virginia provider",
+   "sentence": "The provided passages do not mention anything about Magellan of Virginia's status as a provider or its relationship with other providers.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Magellan of Virginia was selected by the Virginia Department of Medical Assistance Services (DMAS) to serve as the Behavioral Health Services Administrator (BHSA). Magellan administers behavioral health services for members enrolled in Virginia\u2019s Medicaid and FAMIS programs. This site is for members receiving behavioral health services in Virginia, their families and friends, and providers."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Provider Q&A Sessions on Fridays Magellan of Virginia hosts a weekly call each Friday from 1 p.m. - 2:30 p.m. The call is open to all providers to address their questions and issues. The weekly calls will continue until further notice."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Mission. Magellan of Virginia ensures quality behavioral health services are delivered to Virginia Medicaid enrollees. Partnering with members, providers and stakeholders, we elevate the quality and satisfaction in healthcare delivery."
+    }
+   ],
+   "best_chunk": {
+    "rank": 5,
+    "ent": 0.0,
+    "text": "We work to improve the overall health and well-being of Virginians."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-15273",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-7b-chat",
+   "y": 1,
+   "query": "benefits of cupping massage",
+   "sentence": "Unable to answer based on given passages.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Relatively unknown to most people, cupping therapy has many health benefits similar to acupuncture. Check out the five biggest cupping benefits."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Some of the cupping massage benefits include the following: 1  Eliminates toxins: A cupping massage is an effective way to get rid of toxins from the body. 2  Improved circulation: Increased blood circulation can also be brought about by cupping. 3  Pain relief: A cupping massage helps reduce inflammation of tissues."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "This can help increase range of motion, improve flexibility, and control pain. Mental benefits: A cupping massage also has therapeutic benefits like decreasing anxiety and depression."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "Relatively unknown to most people, cupping therapy has many health benefits similar to acupuncture. Check out the five biggest cupping benefits."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": [
+    "5. Detoxification: Cupping can help detoxify the body by removing impurities and toxins through the skin (Passage 1)."
+   ]
+  },
+  {
+   "uid": "test-16469",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-70b-chat",
+   "y": 1,
+   "query": "which is better exercise cycling or aerobic",
+   "sentence": "However, passage 2 suggests that cycling may be more suitable for individuals with orthopedic problems or arthritis, as it has a lower impact compared to other exercises such as running.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Cycling may be ideal for individuals who, due to arthritic or other orthopedic problems, are unable to walk for an extended period of time without pain or difficulty."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Cycling. Cycling is another type of aerobic exercise with wide appeal and value. You can use a stationary or regular bike."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Unless you are a competitive strongman, aerobic exercise, like running or cycling, is good for you. You should look at a wide variety of physical endeavors as challenges to be accepted and find your fitness Zen."
+    }
+   ],
+   "best_chunk": {
+    "rank": 4,
+    "ent": 0.0,
+    "text": "The indoor exercise, or stationary, bike provides you with the lowest impact workout compared to the treadmill and rowing machine, according to WebMD. This is because the bike supports the majority of your weight."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": [
+    "Therefore, the answer to the question would be: cycling."
+   ]
+  },
+  {
+   "uid": "test-16637",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-70b-chat",
+   "y": 0,
+   "query": "how to force removal of a printer in devices and printers",
+   "sentence": "Let me know if you have any further questions.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "In summary, if you use the Print Manager or Printers folder to remove a printer or printer port, then close Print Manager or the Printers folder, stop and restart the Spooler Service."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Step 2: Then click on Control Panel. Step 3: Then click on Hardware and Sound. Step 4: T hen clicking Printers."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Step 5: Right-click the printer that you want to remove, and then click Delete. If you can't delete the printer, right-click it again, click Run as administrator, and then click Delete."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "Step 2: Remove the printer from the devices list. Remove printers and uninstall any Windows print drivers using Windows Devices and Printers. If your printer connects to the computer with a USB cable, disconnect the cable from the printer."
+   },
+   "sup_concat": 0.0,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-16773",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-7b-chat",
+   "y": 0,
+   "query": "similarity and difference between nervous system and endocrine system",
+   "sentence": "Unable to answer based on given passages.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Key Differences. The nervous system is made of neuron cells while the Endocrine System is made of glands. Transmission is performed by the electrochemical pulses in nervous system."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "On the contrary, the Chemicals known as hormones are responsible for signal transmission in Endocrine System."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "The nervous system is continuous in which the cells are interconnected. In contrast, the organs of the Endocrine System are not physically connected as they are discrete in nature. The nervous system utilizes the neurons to transmit the signal."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "The nervous system is continuous in which the cells are interconnected. In contrast, the organs of the Endocrine System are not physically connected as they are discrete in nature. The nervous system utilizes the neurons to transmit the signal."
+   },
+   "sup_concat": 0.001,
+   "cut": 0.5,
+   "spans": []
+  }
+ ],
+ "split": [
+  {
+   "uid": "test-1114",
+   "k": "3",
+   "task": "Summary",
+   "model": "llama-2-13b-chat",
+   "y": 0,
+   "query": "Summarize the following news within 44 words:",
+   "sentence": "She is being treated at Aga Khan Hospital and is expected to survive.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Consulate General in Karachi is in close contact with Pakistani authorities and is working to obtain more information,\" said a U.S. Embassy spokesperson. Lobo is being treated at the Karachi's Aga Khan Hospital, said Shah."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "An American citizen was wounded by gunfire Thursday as she drove from the medical school in Karachi, Pakistan, where she works, police said. Debra Lobo, a 55-year-old California native, was shot in the right cheek and left arm and is unconscious but expected to survive, according to Mohamad Shah, a Karachi police spokesman. Police found pamphlets that the assailants had thrown into Lobo's car, written in Urdu, saying \"America should be burnt,\" Shah said."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Lobo had left the Jinnah Medical and Dental College, where she works as vice principal, to pick up her two daughters from school. Two assailants on a passing motorcycle shot her while she was driving, Shah said. \"Our U.S."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "Consulate General in Karachi is in close contact with Pakistani authorities and is working to obtain more information,\" said a U.S. Embassy spokesperson. Lobo is being treated at the Karachi's Aga Khan Hospital, said Shah."
+   },
+   "sup_concat": 0.984,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-2469",
+   "k": "3",
+   "task": "Summary",
+   "model": "llama-2-7b-chat",
+   "y": 0,
+   "query": "Summarize the following news within 175 words:",
+   "sentence": "Despite being the top cause of felonious deaths for police officers, Google has refused to address these concerns with organizations representing law enforcement.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "For the fifth year in a row in 2014, ambush attacks on police officers were the No. 1 cause of felonious deaths of law enforcement officers in the line of duty. Nevertheless, Google continues to market a smartphone application that lets lawbreakers pinpoint the location of police officers in the field."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Google's executives won't even discuss the subject with organizations representing law enforcement. Google's popular real-time traffic app, Waze, uses GPS navigation and crowdsourcing to alert users to traffic jams, automobile accidents, stalled cars, and through its \"traffic cop\" feature, the presence of law enforcement. Most people undoubtedly use Waze's police-finding feature to avoid traffic tickets, but the app poses an enormous risk to deputies and police officers."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "But when it comes to Waze, Google has gone into a defensive crouch. The company's executives flat out refused to discuss the subject with representatives of the National Sheriffs' Association, an organization representing more than 3,000 sheriff's offices across the United States. The refusal of Google's executives to even dignify our concerns by meeting with us offends our conscience."
+    }
+   ],
+   "best_chunk": {
+    "rank": 2,
+    "ent": 0.0,
+    "text": "Google's executives won't even discuss the subject with organizations representing law enforcement. Google's popular real-time traffic app, Waze, uses GPS navigation and crowdsourcing to alert users to traffic jams, automobile accidents, stalled cars, and through its \"traffic cop\" feature, the presence of law enforcement. Most people undoubtedly use Waze's police-finding feature to avoid traffic tickets, but the app poses an enormous risk to deputies and police officers."
+   },
+   "sup_concat": 0.992,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-16120",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-13b-chat",
+   "y": 0,
+   "query": "how to quickly get rid of mice",
+   "sentence": "Additionally, eliminate any sources of food and shelter to discourage them from staying.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Get Rid of Rats and Mice. Rats and mice will quickly take advantage of any source of food or shelter. These rodents will consume any food discarded by humans, and they can fit through the tiniest of openings to access your home."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Learn how to eliminate these pests from your home, and prevent them from returning."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Whatever your situation is, the best way to get rid of the mice is do it fast. You need to take immediate action. This is a critical step to getting rid of mice."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "Get Rid of Rats and Mice. Rats and mice will quickly take advantage of any source of food or shelter. These rodents will consume any food discarded by humans, and they can fit through the tiniest of openings to access your home."
+   },
+   "sup_concat": 0.521,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-4220",
+   "k": "3",
+   "task": "Summary",
+   "model": "mistral-7B-instruct",
+   "y": 1,
+   "query": "Summarize the following news within 85 words:",
+   "sentence": "The Pentagon also reports that China is projecting nearly 1000 nuclear warheads by 2030, with the possibility of developing conventionally armed intercontinental-range missile systems.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "There was even commentary on how China might well be exploring the possibility of developing conventionally armed intercontinental-range missile systems that would allow strikes against the United States. With all these developments occuring simultaneously with the continued expansion of the Chinese navy, already the largets in the world by number of ships and submarines at 370, to an estimated 435 by 2030, the simulated attack operations and rhetoric coming from China aginst Taiwan should be taken seriously going forward. output:"
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Unfortunately, the recent report by the Pentagon regarding developments in the Chinese military offer additional causes of concern beyond the additional of these new submarines to the Chinese navy. Other things mentioned include a projection of nearly 1000 nuclear warheads being operation by 2030, up from a count of 500, as well as the construction of new silo fields that could host more than 300 new intercontinental ballistic missile (ICBM) silos."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "China's Military Continues Expansion With New Nuclear-Powered Guided Missile Submarines China has officially launched its first nuclear-powered guided missile submarines according to the Pentagon. In the short term, the Pentagon has indicated that this means that the Chinese navy \"...will have the ability to conduct long-range precision strikes against land targets from its submarine and surface combatants using land-attack cruise missiles...\" which in turn will enhance China's power projection capabilities wherever China deploys these submarines."
+    }
+   ],
+   "best_chunk": {
+    "rank": 2,
+    "ent": 0.0,
+    "text": "Unfortunately, the recent report by the Pentagon regarding developments in the Chinese military offer additional causes of concern beyond the additional of these new submarines to the Chinese navy. Other things mentioned include a projection of nearly 1000 nuclear warheads being operation by 2030, up from a count of 500, as well as the construction of new silo fields that could host more than 300 new intercontinental ballistic missile (ICBM) silos."
+   },
+   "sup_concat": 0.876,
+   "cut": 0.5,
+   "spans": [
+    "its growing presence in the South China Sea"
+   ]
+  },
+  {
+   "uid": "test-16464",
+   "k": "3",
+   "task": "QA",
+   "model": "gpt-4-0613",
+   "y": 0,
+   "query": "which is better exercise cycling or aerobic",
+   "sentence": "However, cycling, including stationary cycling, may be particularly ideal for individuals with arthritic or other orthopedic problems who may have difficulty walking for extended periods.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "Cycling may be ideal for individuals who, due to arthritic or other orthopedic problems, are unable to walk for an extended period of time without pain or difficulty."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Cycling. Cycling is another type of aerobic exercise with wide appeal and value. You can use a stationary or regular bike."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "Unless you are a competitive strongman, aerobic exercise, like running or cycling, is good for you. You should look at a wide variety of physical endeavors as challenges to be accepted and find your fitness Zen."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "Cycling may be ideal for individuals who, due to arthritic or other orthopedic problems, are unable to walk for an extended period of time without pain or difficulty."
+   },
+   "sup_concat": 0.989,
+   "cut": 0.5,
+   "spans": []
+  },
+  {
+   "uid": "test-15467",
+   "k": "3",
+   "task": "QA",
+   "model": "llama-2-70b-chat",
+   "y": 0,
+   "query": "change of address u.s. postal service",
+   "sentence": "You can also use the USPS change of address feature to notify up to 100 organizations, including the Postal Service, with secure encryption technology to protect your data.",
+   "seen_chunks": [
+    {
+     "rank": 1,
+     "ent": 0.0,
+     "text": "2  Versatile: Notify up to 100 organizations in addition to the Postal Service \u2122 (USPS  \u00ae) Secure: Latest encryption technologies ensures your data is safe."
+    },
+    {
+     "rank": 2,
+     "ent": 0.0,
+     "text": "Change your postal service address in 1 minute or less. Postal Change of Address Features. 1  Fast: Change of US postal address service in as little as 1 minute."
+    },
+    {
+     "rank": 3,
+     "ent": 0.0,
+     "text": "We\u2019ve categorized our forms so you can find what you need quickly and easily. Now you can complete the U.S. Postal Service Official Change of Address form online."
+    }
+   ],
+   "best_chunk": {
+    "rank": 1,
+    "ent": 0.0,
+    "text": "2  Versatile: Notify up to 100 organizations in addition to the Postal Service \u2122 (USPS  \u00ae) Secure: Latest encryption technologies ensures your data is safe."
+   },
+   "sup_concat": 0.991,
+   "cut": 0.5,
+   "spans": []
+  }
+ ]
+}
